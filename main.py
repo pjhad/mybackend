@@ -1,6 +1,9 @@
 # 원본 (검토용)
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel
 
 app = FastAPI()
@@ -37,3 +40,6 @@ def read_root():
 @app.get("/echo")
 def echo(echo: str) -> dict:
     return {"echo": echo}
+
+
+app.mount("/login-ui", StaticFiles(directory=Path(__file__).parent / "login-ui", html=True), name="login-ui")
